@@ -122,9 +122,9 @@ def load_source(url: str, source_text: str | None) -> Source:
     if kind == "youtube":
         video_id = url.split("=", 1)[1]
         rows = transcript_rows(source_text) if source_text and source_text.strip() else download_captions(video_id)
-        if not rows:
-            raise SourceError("No captions were available. Paste a transcript you can access, with timestamps if available.")
         title = "YouTube video"
+        if not rows and not (source_text and source_text.strip()):
+            return Source(title, url, [], False)
     elif source_text and source_text.strip():
         title, rows = "Substack article", [(line, None) for line in source_text.splitlines()]
     else:

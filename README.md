@@ -27,7 +27,7 @@ npm.cmd ci
 npm.cmd run dev
 ```
 
-Open [the dashboard](http://localhost:3000). Paste a supported URL. For YouTube, paste the transcript with cues such as `12:34 Discussion text` or configure `YOUTUBE_ACCESS_TOKEN` in the backend. The optional OAuth token needs the `youtube.force-ssl` scope and permission to edit the video's captions. It is a short-lived credential for local use. [YouTube caption download documentation](https://developers.google.com/youtube/data/reference/rest/v3/captions/download)
+Open [the dashboard](http://localhost:3000). Paste a supported URL. For YouTube, paste the transcript with cues such as `12:34 Discussion text` or configure `YOUTUBE_ACCESS_TOKEN` in the backend. When captions are unavailable, a URL by itself opens a video preview. To generate findings, add a transcript or configure caption access. The optional OAuth token needs the `youtube.force-ssl` scope and permission to edit the video's captions. It is a short-lived credential for local use. [YouTube caption download documentation](https://developers.google.com/youtube/data/reference/rest/v3/captions/download)
 
 For a public Substack post, use its `publication.substack.com/p/…` URL. Paste text you can access if the article fetch fails. The analyzer covers up to 30,000 normalized source characters or 600 segments per report.
 

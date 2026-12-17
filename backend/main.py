@@ -27,6 +27,12 @@ def health():
 def analyze(request: AnalysisRequest):
     try:
         source = load_source(request.url.strip(), request.source_text)
+        if not source.segments:
+            return {
+                "status": "preview",
+                "title": source.title,
+                "source_url": source.url,
+            }
         if not os.getenv("OPENAI_API_KEY"):
             raise HTTPException(503, "Set OPENAI_API_KEY in the backend environment to run an analysis.")
         return graph.invoke({"source": source})["report"]

@@ -18,6 +18,8 @@ type Report = {
   discarded_findings: number;
 };
 
+type Preview = { status: "preview"; title: string; source_url: string };
+
 function sourceLabel(seconds: number | null) {
   if (seconds === null) return "Open source ↗";
   const hours = Math.floor(seconds / 3600);
@@ -49,12 +51,14 @@ export default function Home() {
   const [sourceText, setSourceText] = useState("");
   const [error, setError] = useState("");
   const [pending, setPending] = useState(false);
-  const [report, setReport] = useState<Report | null>(null);
+  const [result, setResult] = useState<Report | Preview | null>(null);
+  const preview = result && "status" in result ? result : null;
+  const report = result && !("status" in result) ? result : null;
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setError("");
-    setReport(null);
+    setResult(null);
     setPending(true);
     try {
       const response = await fetch("/api/analysis", {
@@ -67,7 +71,7 @@ export default function Home() {
         setError(typeof data.detail === "string" ? data.detail : "Check the source URL and text length.");
         return;
       }
-      setReport(data);
+      setResult(data);
     } catch {
       setError("The analysis service could not be reached. Try again.");
     } finally {
@@ -87,15 +91,25 @@ export default function Home() {
           <input id="url" type="url" placeholder="https://…" value={url} maxLength={2048}
             onChange={(event) => setUrl(event.target.value)} required />
 
-          <label htmlFor="transcript">Transcript or article text</label>
+          <label htmlFor="transcript">Transcript or article text (optional)</label>
           <textarea id="transcript" rows={5} placeholder="Paste text or a timestamped transcript"
             aria-describedby="source-help" value={sourceText} maxLength={200000}
             onChange={(event) => setSourceText(event.target.value)} />
-          <p id="source-help" className="help">Public Substack posts can be fetched from the URL. Paste a transcript for YouTube unless caption access is configured.</p>
+          <p id="source-help" className="help">Public Substack posts and available YouTube captions are fetched automatically. You can also paste source text.</p>
           <button disabled={pending}>{pending ? "Analyzing…" : "Analyze source"}</button>
           {pending && <p className="help" role="status">Extracting findings and checking their quotes against the source.</p>}
           {error && <p className="error" role="alert">{error}</p>}
         </form>
+
+        {preview && (
+          <section className="report" aria-live="polite">
+            <div className="report-top">
+              <h2>{preview.title}</h2>
+              <a href={preview.source_url} target="_blank" rel="noreferrer">Watch on YouTube ↗</a>
+            </div>
+            <p>Captions aren’t available to this app. You can watch the video now or <a href="#transcript">add a transcript</a> to generate findings.</p>
+          </section>
+        )}
 
         {report && (
           <div className="report" aria-live="polite">
