@@ -5,6 +5,7 @@ from urllib.parse import parse_qs, urlsplit
 import httpx
 from bs4 import BeautifulSoup
 
+from transcription import transcribe_video
 from youtube import download_captions
 
 MAX_SOURCE_CHARS = 30_000
@@ -123,6 +124,8 @@ def load_source(url: str, source_text: str | None) -> Source:
         video_id = url.split("=", 1)[1]
         rows = transcript_rows(source_text) if source_text and source_text.strip() else download_captions(video_id)
         title = "YouTube video"
+        if not rows and not (source_text and source_text.strip()):
+            rows = transcribe_video(url)
         if not rows and not (source_text and source_text.strip()):
             return Source(title, url, [], False)
     elif source_text and source_text.strip():

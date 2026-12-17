@@ -60,3 +60,5 @@ The MVP has no accounts or saved report history. PostgreSQL, pgvector, authentic
 Deploy the repository root as one Railway service. Railway builds the root Dockerfile and sets the public HTTP port through `PORT`. The Next.js server calls FastAPI on the container loopback address. The service health check verifies both processes at `/api/health`.
 
 The dashboard can launch without credentials. For analysis, set `OPENAI_API_KEY` as a Railway service variable. Enable access controls before attaching a billed model key to an Internet-facing instance.
+
+For link-only YouTube analysis, set `SUPADATA_API_KEY` alongside `OPENAI_API_KEY` in the backend or Railway service variables. InsightFlow tries configured YouTube captions first, then sends the public video URL to Supadata to retrieve captions or transcribe the audio. Transcription can take up to about two minutes per request in this app. [Supadata transcript documentation](https://docs.supadata.ai/get-transcript)

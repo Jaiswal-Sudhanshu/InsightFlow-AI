@@ -95,9 +95,9 @@ export default function Home() {
           <textarea id="transcript" rows={5} placeholder="Paste text or a timestamped transcript"
             aria-describedby="source-help" value={sourceText} maxLength={200000}
             onChange={(event) => setSourceText(event.target.value)} />
-          <p id="source-help" className="help">Public Substack posts and available YouTube captions are fetched automatically. You can also paste source text.</p>
+          <p id="source-help" className="help">Paste a link to analyze it. For YouTube, the app tries captions first and can transcribe the audio when needed.</p>
           <button disabled={pending}>{pending ? "Analyzing…" : "Analyze source"}</button>
-          {pending && <p className="help" role="status">Extracting findings and checking their quotes against the source.</p>}
+          {pending && <p className="help" role="status">Getting the source text, then checking findings against it. Audio transcription can take a couple of minutes.</p>}
           {error && <p className="error" role="alert">{error}</p>}
         </form>
 
@@ -107,7 +107,7 @@ export default function Home() {
               <h2>{preview.title}</h2>
               <a href={preview.source_url} target="_blank" rel="noreferrer">Watch on YouTube ↗</a>
             </div>
-            <p>Captions aren’t available to this app. You can watch the video now or <a href="#transcript">add a transcript</a> to generate findings.</p>
+            <p>t’t available to this app. You can watch the video now or <a href="#transcript">add a transcript</a> to generate findings.</p>
           </section>
         )}
 

@@ -7,6 +7,7 @@ from pydantic import BaseModel, Field
 
 from analysis_graph import AnalysisError, create_graph
 from sources import SourceError, load_source
+from transcription import TranscriptionError
 
 load_dotenv()
 app = FastAPI(title="InsightFlow AI")
@@ -38,6 +39,8 @@ def analyze(request: AnalysisRequest):
         return graph.invoke({"source": source})["report"]
     except (SourceError, ValueError) as exc:
         raise HTTPException(422, str(exc)) from exc
+    except TranscriptionError as exc:
+        raise HTTPException(502, str(exc)) from exc
     except AnalysisError as exc:
         raise HTTPException(502, str(exc)) from exc
     except OpenAIError as exc:

@@ -1,7 +1,7 @@
 export async function GET() {
   const backend = process.env.INSIGHTFLOW_BACKEND_URL ?? "http://127.0.0.1:8000";
   try {
-    const response = await fetch(new URL("/health", backend), {
+    const response = await fetch(new URL("health", backend.endsWith("/") ? backend : backend + "/"), {
       cache: "no-store",
       signal: AbortSignal.timeout(3000),
     });

@@ -9,11 +9,11 @@ export async function POST(request: Request) {
   }
 
   try {
-    const response = await fetch(new URL("/analysis", backend), {
+    const response = await fetch(new URL("analysis", backend.endsWith("/") ? backend : backend + "/"), {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body,
-      signal: AbortSignal.timeout(175_000),
+      signal: AbortSignal.timeout(185_000),
       cache: "no-store",
     });
     return Response.json(await response.json(), { status: response.status });
