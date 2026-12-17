@@ -1,0 +1,31 @@
+* { box-sizing: border-box; }
+:root { color-scheme: light; --ink: #202322; --muted: #555f5a; --line: #dce4db; --green: #205842; }
+body { margin: 0; background: #f6f8f3; color: var(--ink); font-family: system-ui, sans-serif; line-height: 1.55; }
+.topbar { background: #fff; border-bottom: 1px solid var(--line); }
+.topbar-inner { max-width: 960px; margin: auto; padding: 16px 24px; display: flex; align-items: center; gap: 10px; font-weight: 700; }
+.mark { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 8px; color: white; background: var(--green); }
+main { max-width: 810px; margin: 0 auto; padding: clamp(34px, 7vw, 72px) 24px 64px; }
+h1, h2, h3, h4, p { margin: 0; }
+h1 { font-family: Georgia, serif; font-size: clamp(40px, 7vw, 64px); font-weight: 500; letter-spacing: -.055em; line-height: 1.06; }
+.intro { margin: 14px 0 28px; color: var(--muted); }
+form, .report { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: clamp(20px, 4vw, 32px); }
+label { display: block; font-weight: 650; margin-bottom: 7px; }
+input, textarea { width: 100%; border: 1px solid #aebeb3; border-radius: 8px; padding: 11px 13px; font: inherit; color: inherit; background: #fff; }
+input { margin-bottom: 20px; }
+textarea { min-height: 100px; resize: vertical; }
+.help { color: var(--muted); font-size: .875rem; margin-block: 7px 16px; }
+button { border: 0; border-radius: 8px; padding: 11px 18px; color: white; background: var(--green); font: inherit; font-weight: 650; cursor: pointer; }
+button:disabled { opacity: .65; cursor: wait; }
+:focus-visible { outline: 3px solid #377ce4; outline-offset: 3px; }
+.error, .notice { margin-top: 14px; padding: 10px 12px; border-radius: 8px; }
+.error { color: #8b2227; background: #fff0ef; }
+.notice { color: #60460d; background: #fff5d9; }
+.report { margin-top: 24px; overflow-wrap: anywhere; }
+.report-top { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+.report h2 { font-family: Georgia, serif; font-size: 2rem; line-height: 1.2; }
+.report h3 { margin: 22px 0 8px; }
+a { color: var(--green); text-underline-offset: 3px; }
+.findings article { padding: 15px 0; border-top: 1px solid var(--line); }
+article h4 { margin-bottom: 6px; }
+blockquote { margin: 12px 0 7px; border-left: 3px solid #9cba9d; padding: 4px 12px; color: var(--muted); }
+article a { font-size: .875rem; }
